@@ -62,6 +62,8 @@ export interface Column {
   cardIds: string[]
 }
 
+export const DEFAULT_COLUMNS = ['Backlog', 'To Do', 'In Progress', 'Review', 'Done'] as const
+
 // ─── Board ───────────────────────────────────────────────────────────────────
 export interface Board {
   id: string
@@ -77,6 +79,55 @@ export interface User {
   name: string
   avatar: string
   color: string
+}
+
+export const SIMULATED_USERS: User[] = [
+  { id: 'user-1', name: 'You', avatar: '👤', color: '#3b82f6' },
+  { id: 'user-2', name: 'Alice Chen', avatar: '👩‍💻', color: '#ec4899' },
+  { id: 'user-3', name: 'Bob Smith', avatar: '👨‍🔧', color: '#22c55e' },
+  { id: 'user-4', name: 'Carol Davis', avatar: '👩‍🎨', color: '#f59e0b' },
+  { id: 'user-5', name: 'Dave Wilson', avatar: '👨‍💼', color: '#8b5cf6' },
+]
+
+// ─── Activity ────────────────────────────────────────────────────────────────
+export type ActivityAction =
+  | 'card_created'
+  | 'card_moved'
+  | 'card_updated'
+  | 'card_deleted'
+  | 'column_created'
+  | 'column_renamed'
+  | 'column_deleted'
+  | 'column_reordered'
+
+export interface ActivityEntry {
+  id: string
+  userId: string
+  action: ActivityAction
+  target: string
+  details: string
+  timestamp: string
+}
+
+// ─── Presence ────────────────────────────────────────────────────────────────
+export interface UserPresence {
+  userId: string
+  isOnline: boolean
+  lastSeen: string
+  cursorPosition?: { x: number; y: number }
+  viewingCardId?: string
+}
+
+// ─── Conflict ────────────────────────────────────────────────────────────────
+export interface ConflictEvent {
+  id: string
+  cardId: string
+  cardTitle: string
+  localAction: string
+  remoteAction: string
+  remoteUserId: string
+  timestamp: string
+  resolved: boolean
 }
 
 export type Theme = 'light' | 'dark' | 'system'
