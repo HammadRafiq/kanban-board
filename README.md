@@ -117,3 +117,7 @@ Tests cover:
 | `Escape` | Close modal / cancel |
 | `Enter` / `Space` | Open focused card |
 | `Tab` | Navigate between elements |
+
+## Deployment
+
+Deployed on Vercel: [Live Demo](https://kanban-board-henna-eta.vercel.app)
