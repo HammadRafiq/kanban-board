@@ -42,13 +42,13 @@ export interface Card {
   columnId: string
   position: number
   assignee: User | null
-  labels: string[]
+  labels: string[] // label IDs
   priority: Priority
-  dueDate: string | null
+  dueDate: string | null // ISO string
   subTasks: SubTask[]
   createdAt: string
   updatedAt: string
-  version: number
+  version: number // for conflict resolution
 }
 
 export type CardSummary = Pick<Card, 'id' | 'title' | 'columnId' | 'position' | 'assignee' | 'labels' | 'priority' | 'dueDate' | 'subTasks'>
@@ -58,7 +58,7 @@ export interface Column {
   id: string
   title: string
   position: number
-  wipLimit: number
+  wipLimit: number // 0 = no limit
   cardIds: string[]
 }
 
@@ -104,7 +104,7 @@ export interface ActivityEntry {
   id: string
   userId: string
   action: ActivityAction
-  target: string
+  target: string // card/column title
   details: string
   timestamp: string
 }
@@ -130,5 +130,61 @@ export interface ConflictEvent {
   resolved: boolean
 }
 
+// ─── Undo/Redo Command ──────────────────────────────────────────────────────
+export type CommandType =
+  | 'MOVE_CARD'
+  | 'CREATE_CARD'
+  | 'DELETE_CARD'
+  | 'UPDATE_CARD'
+  | 'CREATE_COLUMN'
+  | 'DELETE_COLUMN'
+  | 'RENAME_COLUMN'
+  | 'REORDER_COLUMNS'
+
+export interface Command {
+  id: string
+  type: CommandType
+  timestamp: string
+  description: string
+  execute: () => void
+  undo: () => void
+}
+
+// ─── Filter ──────────────────────────────────────────────────────────────────
+export interface FilterState {
+  searchText: string
+  assigneeIds: string[]
+  labelIds: string[]
+  priorities: Priority[]
+}
+
+// ─── Performance Metrics ─────────────────────────────────────────────────────
+export interface PerformanceMetrics {
+  initialLoadTime: number
+  lastInteractionTime: number
+  memoryUsage: number
+  renderCount: number
+  fps: number
+}
+
+// ─── Analytics ───────────────────────────────────────────────────────────────
+export interface ColumnMetric {
+  columnId: string
+  columnTitle: string
+  cardCount: number
+  timestamp: string
+}
+
+export interface CycleTimeEntry {
+  cardId: string
+  cardTitle: string
+  startTime: string
+  endTime: string
+  durationHours: number
+}
+
+// ─── Theme ───────────────────────────────────────────────────────────────────
 export type Theme = 'light' | 'dark' | 'system'
+
+// ─── View ────────────────────────────────────────────────────────────────────
 export type SidePanel = 'activity' | 'analytics' | 'performance' | null
